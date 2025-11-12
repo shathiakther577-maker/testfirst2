@@ -34,7 +34,7 @@ class Config:
     DEVELOPER_ID = 317548089  # Id программиста проекта
     DEVELOPMENT_MODE = strtobool(os.getenv("DEVELOPMENT_MODE"))  # Режим разработки
 
-    SERVER_URL = "https://black-coin.ru"  # url проекта
+    SERVER_URL = "https://white-coin.ru"  # url проекта
     ON_SERVER = strtobool(os.getenv("ON_SERVER"))  # Показывает что запущен на сервере
 
     PROJECT_ROOT = Path.cwd()  # Расположение проекта
@@ -117,14 +117,14 @@ class PromoCodeSettings:
 class NotifyChats(str, Enum):
     """Идентификаторы чатов для отправки логов"""
 
-    MAIN = int(os.getenv("CHAT_ID_MAIN"))  # Прочие
-    RATES = int(os.getenv("CHAT_ID_RATES"))  # Ставки
-    PROMOCODE = int(os.getenv("CHAT_ID_PROMOCODE"))  # Промокоды
-    TOP_REWARD = int(os.getenv("CHAT_ID_TOP_REWARD"))  # Награды за топ
-    CREATE_CLAN = int(os.getenv("CHAT_ID_CREATE_CLAN"))  # Кланы
-    TRANSFER_COINS = int(os.getenv("CHAT_ID_TRANSFER_COINS_LOG"))  # Переводы коинов
-    CHANGE_USER_NAME = int(os.getenv("CHAT_ID_CHANGE_USER_NAME_LOG"))  # Смена имени пользователя
-    RESET_USER_ACCOINT = int(os.getenv("CHAT_ID_RESET_USER_ACCOINT"))  # Обнуление данных пользователя
+    MAIN = int(os.getenv("CHAT_ID_MAIN", "0"))  # Прочие (заглушка)
+    RATES = int(os.getenv("CHAT_ID_RATES", "0"))  # Ставки (заглушка)
+    PROMOCODE = int(os.getenv("CHAT_ID_PROMOCODE", "0"))  # Промокоды (заглушка)
+    TOP_REWARD = int(os.getenv("CHAT_ID_TOP_REWARD", "0"))  # Награды за топ (заглушка)
+    CREATE_CLAN = int(os.getenv("CHAT_ID_CREATE_CLAN", "0"))  # Кланы (заглушка)
+    TRANSFER_COINS = int(os.getenv("CHAT_ID_TRANSFER_COINS_LOG", "0"))  # Переводы коинов (заглушка)
+    CHANGE_USER_NAME = int(os.getenv("CHAT_ID_CHANGE_USER_NAME_LOG", "0"))  # Смена имени пользователя (заглушка)
+    RESET_USER_ACCOINT = int(os.getenv("CHAT_ID_RESET_USER_ACCOINT", "0"))  # Обнуление данных пользователя (заглушка)
 
 
 class ProxySettings:
@@ -172,7 +172,7 @@ class DatabaseRedisRatesSettings:
 class TelegramBotSettings:
     """Настройки Telegram bot"""
 
-    NAME = "Black Coin"  # Имя бота
+    NAME = "White Coin"  # Имя бота
     BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")  # Токен бота
     BOT_USERNAME = os.getenv("TELEGRAM_BOT_USERNAME")  # Username бота (без @)
     API_URL = os.getenv("TELEGRAM_API_URL", "https://api.telegram.org")  # URL API
@@ -186,17 +186,13 @@ class TelegramBotSettings:
 class FastApiSettings:
     """Настройки fast api"""
 
-    ROOT_PREFIX="/dev_black_coin" if Config.DEVELOPMENT_MODE else "/black_coin"
+    ROOT_PREFIX="/dev_white_coin" if Config.DEVELOPMENT_MODE else "/white_coin"
     TITLE = TelegramBotSettings.NAME  # Название api
     VERSION = "0.2.0"  # Версия api
     DESCRIPTION = f"API для работы с {TelegramBotSettings.NAME}"  # Описание api
 
 
-class VkCoin:
-    """Настройки Vk Coin"""
-
-    OWNER_ID = os.getenv("VK_COIN_OWNER_ID")  # Идентификатор владельца токена
-    ACCESS_TOKEN = os.getenv("VK_COIN_ACCESS_TOKEN")  # Токен доступа Vk Coin
+# Класс VkCoin удален - функциональность VK Coin больше не используется
 
 
 # Классы платежных систем удалены - пополнение баланса отключено

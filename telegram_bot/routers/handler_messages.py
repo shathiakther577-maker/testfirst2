@@ -72,6 +72,11 @@ async def handler_messages(update: Update) -> None:
     # User_id - from_user.id в Telegram
     user_id = message.from_user.id
 
+    # Определяем тип чата
+    chat_type = message.chat.type if hasattr(message.chat, 'type') else None
+    is_private = chat_type == 'private' if chat_type else (peer_id > 0)
+    is_group = chat_type in ['group', 'supergroup'] if chat_type else (peer_id < 0)
+
     # Текст сообщения
     original_message = message.text or ""
     message_text = original_message.lower()
@@ -99,8 +104,8 @@ async def handler_messages(update: Update) -> None:
             await ClanService.reference_clan_join(reference, user_data, psql_cursor)
             return
 
-        # В Telegram: личные сообщения имеют chat.id > 0, группы < 0
-        if peer_id > 0:  # личное сообщение
+        # В Telegram: личные сообщения имеют chat.type == 'private', группы имеют 'group' или 'supergroup'
+        if is_private:  # личное сообщение
 
             if (
                 payload is not None and
@@ -212,7 +217,7 @@ async def handler_messages(update: Update) -> None:
                     psql_cursor=psql_cursor
                 )
 
-        elif peer_id < 0:  # сообщение из чата (в Telegram группы имеют отрицательный ID)
+        elif is_group:  # сообщение из чата (группа или супергруппа)
 
             chat_id = peer_id
             chat_data = get_chat_data(chat_id, psql_cursor)

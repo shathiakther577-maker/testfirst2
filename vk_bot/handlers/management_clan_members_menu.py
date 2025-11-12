@@ -4,7 +4,7 @@ from schemas.users import UserSchema, UserMenu
 from services.clans import ClanService
 
 from modules.databases.users import update_user_menu
-from modules.vkontakte.bot import send_message
+from modules.telegram.bot import send_message
 
 from vk_bot.template_messages import BACK_MAIN_MENU, COMMAND_NOT_FOUND
 from vk_bot.keyboards.main_menu import get_main_menu_keyboard
@@ -81,7 +81,7 @@ async def handler_management_clan_members_menu(
         clan_service.leave_clan([member_id], psql_cursor)
 
         clan_data = clan_service.get_clan_data(clan_id, psql_cursor)
-        clan_owner_message = f"⚠️ {member_data.vk_name} покинул клан"
+        clan_owner_message = f"⚠️ {member_data.display_name} покинул клан"
         await clan_service.send_clan_owner_notification(clan_data, clan_owner_message)
 
     else:

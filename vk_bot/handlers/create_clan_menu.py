@@ -15,7 +15,7 @@ from services.notification import NotificationsService
 from modules.additional import format_number
 from modules.databases.users import update_user_menu, update_user_extra_data, \
     take_coins
-from modules.vkontakte.bot import send_message
+from modules.telegram.bot import send_message
 
 from vk_bot.template_messages import BACK_SERVICES_MENU, COMMAND_NOT_FOUND, \
     PATTERN_BANNED_SYMBOLS, CLAN_NAME_LENGTH, CLAN_TAG_LENGTH, CLAN_NAME_OCCUPIED, \
@@ -186,10 +186,10 @@ async def handler_menu_create_clan(
             take_coins(user_id, service_cost, psql_cursor)
             IncomesService.records_additional_incomes(service_cost, redis_cursor)
 
-            clan_name = UserSchema.format_vk_name(user_id, clan_name)
+            clan_name = UserSchema.format_user_name(user_id, clan_name)
             await NotificationsService.send_notification(
                 chat=NotifyChats.CREATE_CLAN,
-                message=f"🏰 {user_data.vk_name} создал клан {clan_name}"
+                message=f"🏰 {user_data.display_name} создал клан {clan_name}"
             )
 
             response = CLAN_GREETING

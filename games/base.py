@@ -38,17 +38,17 @@ GAME_RESULT = TypeVar("GAME_RESULT")
 
 
 TELEGRAM_ARTICLES = (
-    ("Что такое честная игра и как ее проверить?", "https://t.me/black_coin_help"),
-    ("Как играть?", "https://t.me/black_coin_help"),
-    ("Нарушения логики игры", "https://t.me/black_coin_help"),
-    ("Scam, как не попасться на удочку мошенникам?", "https://t.me/black_coin_help"),
-    ("Топ бесед", "https://t.me/black_coin_help"),
-    ("Топ дня на 8 000 000 Black Coin!", "https://t.me/black_coin_help"),
-    ("Топ кланов на 20 000 000 Black Coin", "https://t.me/black_coin_help"),
-    ("Топ недели на 30 000 монет!", "https://t.me/black_coin_help"),
-    ("Топ месяца на 100 000 монет!", "https://t.me/black_coin_help"),
-    ("Max Bet / Max Win", "https://t.me/black_coin_help"),
-)  # Название статьи и ссылка на нее
+    ("Что такое честная игра и как ее проверить?", "https://t.me/white_coin_help"),
+    ("Как играть?", "https://t.me/white_coin_help"),
+    ("Нарушения логики игры", "https://t.me/white_coin_help"),
+    ("Scam, как не попасться на удочку мошенникам?", "https://t.me/white_coin_help"),
+    ("Топ бесед", "https://t.me/white_coin_help"),
+    ("Топ дня на 8 000 000 White Coin!", "https://t.me/white_coin_help"),
+    ("Топ кланов на 20 000 000 White Coin", "https://t.me/white_coin_help"),
+    ("Топ недели на 30 000 монет!", "https://t.me/white_coin_help"),
+    ("Топ месяца на 100 000 монет!", "https://t.me/white_coin_help"),
+    ("Max Bet / Max Win", "https://t.me/white_coin_help"),
+)  # Название статьи и ссылка на нее (заглушки - заменить на реальные ссылки)
 
 
 class BaseGameModel(ABC):
@@ -317,7 +317,7 @@ class BaseGameModel(ABC):
 
         user_id = user_chat_data.user_id
         user_data = get_user_data(user_id, psql_cursor)
-        user_name = user_data.vk_name
+        user_name = user_data.display_name
         user_coins = user_data.coins
 
         valid_rate_types = cls.get_all_rates_type()
@@ -600,7 +600,7 @@ class BaseGameModel(ABC):
 
         for rate in rates:
             emoji = "✅" if rate.is_winning else "❌"
-            user_name = UserSchema.format_vk_name(rate.user_id, rate.user_full_name)
+            user_name = UserSchema.format_user_name(rate.user_id, rate.user_full_name)
 
             rate_type_ru = cls.get_rate_type_ru(rate.rate_type)
             rate_type_ru = f"на {rate_type_ru}" if rate_type_ru else ""
@@ -747,7 +747,7 @@ class BaseGameModel(ABC):
                     message += f"\n\nСтавки на {rate_type_ru}:"
                     current_rate_type = rate_type
 
-                user_name = UserSchema.format_vk_name(rate.user_id, rate.user_full_name)
+                user_name = UserSchema.format_user_name(rate.user_id, rate.user_full_name)
                 message += f"\n{user_name} - {format_number(rate.amount)} BC"
 
             if game_data.time_left is not None:

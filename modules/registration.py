@@ -34,7 +34,7 @@ async def first_greeting(
 
         await send_message(
             peer_id=user_id,
-            message="🔥 Добро пожаловать в Black Coin",
+            message="🔥 Добро пожаловать в White Coin",
             keyboard=get_main_menu_keyboard(user_data)
         )
 

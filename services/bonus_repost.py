@@ -11,7 +11,7 @@ from schemas.bonus_repost import BonusPostSchema
 from services.notification import NotificationsService
 
 from modules.additional import format_number
-from modules.vkontakte.bot import publish_post, upload_document
+from modules.telegram.bot import publish_post, upload_document
 
 
 class BonusRepostService:

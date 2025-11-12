@@ -195,7 +195,7 @@ class ChatsTopService(BaseTopService):
 
         keyboard.add_openlink_button(
             label="Подробнее о конкурсе",
-            link="https://vk.com/@black_coin_roulette-top-besed"
+            link="https://t.me/white_coin_help"  # Заглушка - заменить на реальную ссылку
         )
 
         return response, keyboard.get_keyboard()

@@ -17,8 +17,8 @@ from services.security import SecurityService
 from modules.additional import format_number, convert_number
 from modules.databases.users import update_user_menu, update_user_extra_data, \
     take_coins, get_user_data
-from modules.vkontakte.bot import send_message, send_keyboard
-from modules.vkontakte.users import get_user_id
+from modules.telegram.bot import send_message, send_keyboard
+from modules.telegram.users import get_user_id
 
 from vk_bot.template_messages import BACK_MAIN_MENU, COMMAND_NOT_FOUND, \
     CLAN_NAME_LENGTH, CLAN_TAG_LENGTH, PATTERN_BANNED_SYMBOLS, NOT_ENOUGH_COINS, \
@@ -249,7 +249,7 @@ async def handler_management_clan_owner_menu(
                 user_id,
                 message=f"""
                     🏆 Вас приглашают в клан [{clan_data.tag}] {clan_data.name}
-                    🕶 Глава: {owner_data.vk_name}
+                    🕶 Глава: {owner_data.display_name}
                     💳 Счет: {format_number(clan_data.points)}
                     🥇 Место в топе: {clan_position}
                 """,
@@ -288,7 +288,7 @@ async def handler_management_clan_owner_menu(
             ClanService.leave_clan([user_id], psql_cursor)
             await send_message(user_id, "❌ Вас исключили из клана")
 
-            response = f"❌ {user_data.vk_name} исключен из клана"
+            response = f"❌ {user_data.display_name} исключен из клана"
             _, keyboard = go_clan_management_menu(owner_id, psql_cursor)
 
     elif extra_data.menu == OwnerClanMenu.DELETE_CLAN:

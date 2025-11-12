@@ -3,7 +3,7 @@ import threading
 from psycopg2.extras import DictCursor
 
 from schemas.users import UserSchema, UserMenu
-from modules.vkontakte.bot import send_message
+from modules.telegram.bot import send_message
 from modules.databases.users import update_user_menu, update_user_extra_data
 
 from vk_bot.modules.mailing_menu import ExtraMailing, MailingMenu, get_mailing_menu_keyboard, \

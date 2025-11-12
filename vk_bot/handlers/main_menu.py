@@ -79,7 +79,7 @@ async def handler_main_menu(
     elif message == "как играть?":
         response = """
             Тут можно ознакомиться с правилами игры
-            https://t.me/black_coin_help
+            https://t.me/white_coin_help
         """
         keyboard = get_main_menu_keyboard(user_data)
 

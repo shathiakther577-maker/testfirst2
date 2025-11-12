@@ -71,7 +71,7 @@ class StatisticsService:
         response = [f"📊 Общий баланс BC - {format_number(cls.get_user_balance(psql_cursor))} BC\n"]
 
         for number, user in enumerate(users, 1):
-            user_name = user.vk_name if user.show_balance else "Скрыл"
+            user_name = user.display_name if user.show_balance else "Скрыл"
             format_coins = format_number(user.coins)
             response.append(f"{emoji_numbers[number]} {user_name} - {format_coins} BC")
 

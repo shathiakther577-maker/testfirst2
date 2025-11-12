@@ -84,6 +84,11 @@ async def handler_callback(update: Update) -> None:
     peer_id = message.chat.id
     user_id = callback_query.from_user.id
 
+    # Определяем тип чата
+    chat_type = message.chat.type if hasattr(message.chat, 'type') else None
+    is_private = chat_type == 'private' if chat_type else (peer_id > 0)
+    is_group = chat_type in ['group', 'supergroup'] if chat_type else (peer_id < 0)
+
     original_message = message.text or ""
     message_text = original_message.lower()
 
@@ -110,7 +115,7 @@ async def handler_callback(update: Update) -> None:
             await ClanService.reference_clan_join(reference, user_data, psql_cursor)
             return
 
-        if peer_id > 0:  # личное сообщение
+        if is_private:  # личное сообщение
 
             if (
                 payload is not None and
@@ -222,7 +227,7 @@ async def handler_callback(update: Update) -> None:
                     psql_cursor=psql_cursor
                 )
 
-        elif peer_id < 0:  # сообщение из чата
+        elif is_group:  # сообщение из чата (группа или супергруппа)
 
             chat_id = peer_id
             chat_data = get_chat_data(chat_id, psql_cursor)

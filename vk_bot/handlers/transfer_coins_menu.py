@@ -73,7 +73,7 @@ async def handler_transfer_coins_menu(
                 update_user_extra_data(user_id, ExtraTransferCoins(
                     menu=MenuTransferCoins.AMOUNT,
                     recipient_id=recipient_id,
-                    recipient_name=recipient_data.vk_name
+                    recipient_name=recipient_data.display_name
                 ), psql_cursor)
 
     elif extra_data.menu == MenuTransferCoins.AMOUNT:

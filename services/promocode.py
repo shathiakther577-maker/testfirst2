@@ -145,7 +145,7 @@ class PromoCodeService:
         take_coins(user_id, int(quantity * reward), psql_cursor)
 
         admin_message = f"""
-            {user_data.vk_name} создал промокод\n
+            {user_data.display_name} создал промокод\n
             {cls.format_promocode_message(promocode_data)}
         """
         await NotificationsService.send_notification(NotifyChats.PROMOCODE, admin_message)
@@ -206,7 +206,7 @@ class PromoCodeService:
         cls.add_promocode_activation(user_id, promocode_name, psql_cursor)
 
         admin_message = f"""
-            {user_data.vk_name} активировал промо {promocode_name} и получили {promocode_reward} BC
+            {user_data.display_name} активировал промо {promocode_name} и получили {promocode_reward} BC
         """
         await NotificationsService.send_notification(NotifyChats.PROMOCODE, admin_message)
 
@@ -308,7 +308,7 @@ class PromoCodeService:
                         chat=NotifyChats.PROMOCODE,
                         message=f"""
                             Промокод {promocode_name} истёк
-                            {refund_amount} коинов были возвращены {owner_data.vk_name}
+                            {refund_amount} коинов были возвращены {owner_data.display_name}
                         """
                     )
                     await send_message(

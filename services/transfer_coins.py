@@ -260,7 +260,7 @@ class TransferCoinsService:
 
             await NotificationsService.send_notification(
                 chat=NotifyChats.TRANSFER_COINS,
-                message=f"{sender_data.vk_name} больше не может переводить (много переводов)"
+                message=f"{sender_data.display_name} больше не может переводить (много переводов)"
             )
             await send_message(sender_id, "❌ Вы больше не можете переводить по причине подозрительных переводов")
 
@@ -281,11 +281,11 @@ class TransferCoinsService:
 
             sender_id = transaction_data.sender_id
             sender_data = get_user_data(sender_id, psql_cursor)
-            sender_name = sender_data.vk_name
+            sender_name = sender_data.display_name
 
             recipient_id = transaction_data.recipient_id
             recipient_data = get_user_data(recipient_id, psql_cursor)
-            recipient_name = recipient_data.vk_name
+            recipient_name = recipient_data.display_name
 
             await cls._send_notifi_recipient(
                 sender_name=sender_name,
@@ -412,12 +412,12 @@ class TransferCoinsService:
         if prefix != "":
             keyboard.add_openlink_button(
                 label="Подробнее",
-                link="https://vk.com/@black_coin_roulette-koronki-i-metki-moshennika"
+                link="https://t.me/white_coin_help"  # Заглушка - заменить на реальную ссылку
             )
         else:
             keyboard.add_openlink_button(
                 label="Как не попасться скамерам?",
-                link="https://vk.com/@black_coin_roulette-scammers"
+                link="https://t.me/white_coin_help"  # Заглушка - заменить на реальную ссылку
             )
 
         return extra_text
@@ -486,7 +486,7 @@ class TransferCoinsService:
         extra_text = f"\n{extra_text}\n\n" if extra_text else ""
 
         response = f"""
-            {sender_data.vk_name} вы уверены, что хотите перевести {format_number(amount)} BC {recipient_data.vk_name}
+            {sender_data.display_name} вы уверены, что хотите перевести {format_number(amount)} BC {recipient_data.display_name}
             {extra_text}⚠ Подтвердите перевод в течениe 1 минуты
         """
 
@@ -530,13 +530,13 @@ class TransferCoinsService:
                         amount=amount, psql_cursor=psql_cursor
                     )
                     recipient_data = get_user_data(recipient_id, psql_cursor)
-                    return f"✅ {recipient_data.vk_name} получил {format_number(amount)} BC"
+                    return f"✅ {recipient_data.display_name} получил {format_number(amount)} BC"
                 else:
                     return get_transfer_coins_error_message(transfer.error)
 
             else:
                 sender_data = get_user_data(sender_id, psql_cursor)
-                return f"{sender_data.vk_name} перевод отменен"
+                return f"{sender_data.display_name} перевод отменен"
 
         finally:
             redis_cursor.delete(redis_key)

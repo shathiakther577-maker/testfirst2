@@ -29,20 +29,20 @@ from modules.telegram.users import get_user_id
 
 
 async def restart_bot() -> None:
-    """Перезапускат black coin"""
+    """Перезапускает white coin"""
 
-    stop_black_coin = "supervisorctl stop black_coin ;  supervisorctl stop mirror_1 ; supervisorctl stop mirror_2 ; supervisorctl stop mirror_3 ; supervisorctl stop mirror_4 ; supervisorctl stop mirror_5"
-    reset_black_coin_games = "conn_redis DEL games"
-    start_black_coin="supervisorctl start black_coin ;  supervisorctl start mirror_1 ; supervisorctl start mirror_2 ; supervisorctl start mirror_3 ; supervisorctl start mirror_4 ; supervisorctl start mirror_5"
+    stop_white_coin = "supervisorctl stop white_coin ;  supervisorctl stop mirror_1 ; supervisorctl stop mirror_2 ; supervisorctl stop mirror_3 ; supervisorctl stop mirror_4 ; supervisorctl stop mirror_5"
+    reset_white_coin_games = "conn_redis DEL games"
+    start_white_coin="supervisorctl start white_coin ;  supervisorctl start mirror_1 ; supervisorctl start mirror_2 ; supervisorctl start mirror_3 ; supervisorctl start mirror_4 ; supervisorctl start mirror_5"
 
     await asyncio.sleep(20)
-    subprocess.call(f"{stop_black_coin} ; sleep 10 ; {reset_black_coin_games} ; {start_black_coin}", shell=True, stdout=DEVNULL, stderr=STDOUT)
+    subprocess.call(f"{stop_white_coin} ; sleep 10 ; {reset_white_coin_games} ; {start_white_coin}", shell=True, stdout=DEVNULL, stderr=STDOUT)
 
 
 def change_works_status(work: bool) -> None:
-    """Включает или отключает black coin api"""
+    """Включает или отключает white coin api"""
 
-    subprocess.call(f"supervisorctl {'start' if work else 'stop'} black_coin", shell=True, stdout=DEVNULL, stderr=STDOUT)
+    subprocess.call(f"supervisorctl {'start' if work else 'stop'} white_coin", shell=True, stdout=DEVNULL, stderr=STDOUT)
 
 
 def get_develore_income(psql_cursor: DictCursor, redis_cursor: Redis) -> str:

@@ -21,7 +21,7 @@ from vk_bot.template_messages import PATTERN_BANNED_SYMBOLS, USER_NOT_FOUND, \
 def get_user_balance_message(user_data: UserSchema) -> str:
     """Возвращает сообщение о балансе пользователя"""
 
-    user_name = user_data.vk_name
+    user_name = user_data.display_name
     user_coins = user_data.coins
     user_rubles = user_data.rubles
 
@@ -189,7 +189,7 @@ async def handler_add_helper(
         return "Данный пользователь уже является помощником"
 
     ChatsService.create_helper(search_user_id, chat_id, psql_cursor)
-    return f"{search_user_data.vk_name} добавлен в помощники чата"
+    return f"{search_user_data.display_name} добавлен в помощники чата"
 
 
 async def handler_del_helper(
@@ -219,7 +219,7 @@ async def handler_del_helper(
         return "Данного пользователя нет в помощниках"
 
     ChatsService.delete_helper(search_user_id, chat_id, psql_cursor)
-    return f"{search_user_data.vk_name} удален из помощников чата"
+    return f"{search_user_data.display_name} удален из помощников чата"
 
 
 async def handler_change_chat_owner(

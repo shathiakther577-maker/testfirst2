@@ -10,7 +10,7 @@ from modules.telegram.bot import send_message
 banned_keyboard = TelegramKeyboard(one_time=False, inline=True)
 banned_keyboard.add_openlink_button(
     label="Обратиться в техподдержку",
-    link="https://t.me/black_coin_support"  # Заменить на реальную ссылку техподдержки
+    link="https://t.me/white_coin_support"  # Заглушка - заменить на реальную ссылку техподдержки
 )
 banned_keyboard = banned_keyboard.get_keyboard()
 

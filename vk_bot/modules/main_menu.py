@@ -9,60 +9,60 @@ def get_link_game_chat(game: Games) -> str:
         case Games.AVIATOR:
             rooms = """
                 Беседа #1
-                https://vk.me/join/AJQ1d/5OXCHJdZFm_VVFkcZh
+                https://t.me/white_coin_help  # Заглушка - заменить на реальную ссылку
             """
 
         case Games.UNDER_7_OVER:
             rooms = """
                 Беседа #1
-                https://vk.me/join/AJQ1d/N7Qh05SQbwgH2OO7iR
+                https://t.me/white_coin_help  # Заглушка - заменить на реальную ссылку
             """
 
         case Games.DICE:
             rooms = """
                 Беседа #1
-                https://vk.me/join/AJQ1dyQ3Qh2V6VkEmjh3x3hS
+                https://t.me/white_coin_help  # Заглушка - заменить на реальную ссылку
             """
 
         case Games.MEGA_DICE:
             rooms = """
                 Беседа #1
-                https://vk.me/join/AJQ1d6Hq7x0OypJJNvXCCxwV
+                https://t.me/white_coin_help  # Заглушка - заменить на реальную ссылку
             """
 
         case Games.BLACK_TIME:
             rooms = """
                 Беседа #1
-                https://vk.me/join/AJQ1d/EiRyFpNQybzrk8wgU3
+                https://t.me/white_coin_help  # Заглушка - заменить на реальную ссылку
             """
 
         case Games.WHEEL:
             rooms = """
                 Беседа #1
-                https://vk.me/join/AJQ1d7sGOx2PFjGKLtfgiwzJ
+                https://t.me/white_coin_help  # Заглушка - заменить на реальную ссылку
             """
 
         case Games.DOUBLE:
             rooms = """
                 Беседа #1
-                https://vk.me/join/AJQ1d/SPSh1ffWaBuuOFk5i0
+                https://t.me/white_coin_help  # Заглушка - заменить на реальную ссылку
             """
 
         case Games.DREAM_CATCHER:
             rooms = """
                 Беседа #1
-                https://vk.me/join/AJQ1d3CYPR3cYLSx8jq45lPK
+                https://t.me/white_coin_help  # Заглушка - заменить на реальную ссылку
             """
 
         case Games.CUPS:
             rooms = """
-                https://vk.me/join/fs5ySzlh74dl_RI8OyVP_xcwx3jrM26iXcU=
+                https://t.me/white_coin_help  # Заглушка - заменить на реальную ссылку
             """
 
         case Games.LUCKY_COINS:
             rooms = """
                 Беседа #1
-                https://vk.me/join/AJQ1d7bm2R0Pbi/N5fORSR6t
+                https://t.me/white_coin_help  # Заглушка - заменить на реальную ссылку
             """
 
         case _:

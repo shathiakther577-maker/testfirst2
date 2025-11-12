@@ -168,12 +168,12 @@ class RublesTopService(BaseTopService):
         if data.rubles > 0:
             keyboard.add_openlink_button(
                 label="🎁 Забрать приз",
-                link="https://vk.me/black_info_garant"
+                link="https://t.me/white_coin_help"  # Заглушка - заменить на реальную ссылку
             )
         else:
             keyboard.add_openlink_button(
                 label="Подробнее о конкурсе",
-                link="https://vk.com/@black_coin_roulette-top-mesyaca-na-30-000-monet"
+                link="https://t.me/white_coin_help"  # Заглушка - заменить на реальную ссылку
             )
 
         return response, keyboard.get_keyboard()
@@ -205,7 +205,7 @@ class RublesTopService(BaseTopService):
             keyboard_rubles_reward = TelegramKeyboard(one_time=False, inline=True)
             keyboard_rubles_reward.add_openlink_button(
                 label="Забрать приз",
-                link="https://vk.com/black_info_garant"
+                link="https://t.me/white_coin_help"  # Заглушка - заменить на реальную ссылку
             )
             keyboard_rubles_reward = keyboard_rubles_reward.get_keyboard()
 
@@ -218,8 +218,8 @@ class RublesTopService(BaseTopService):
                     user_reward = reward[position]
 
                     reward_users_rubles_top(user_id, user_reward, psql_cursor)
-                    reward_black_coin = round(user_reward / Config.EXCHANGE_RUBLES_COINS * 1_000)
-                    IncomesService.records_additional_expenses(reward_black_coin, redis_cursor)
+                    reward_white_coin = round(user_reward / Config.EXCHANGE_RUBLES_COINS * 1_000)
+                    IncomesService.records_additional_expenses(reward_white_coin, redis_cursor)
 
                     user_points = format_number(user_points)
                     user_reward = format_number(user_reward)

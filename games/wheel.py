@@ -329,12 +329,12 @@ class WheelGameModel(BaseGameModel):
             cls.update_current_rate(chat_id, user_id, rate_type, psql_cursor)
 
             if rate_type is None:
-                return f"{user_data.vk_name}, не получилось распознать ставку ", None
+                return f"{user_data.display_name}, не получилось распознать ставку ", None
 
         if rate_type is not None:
 
             if rate_type == "set_number":
-                response = f"{user_data.vk_name}, на какое число ставишь?"
+                response = f"{user_data.display_name}, на какое число ставишь?"
                 keyboard = None
 
             else:

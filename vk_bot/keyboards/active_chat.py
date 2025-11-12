@@ -87,7 +87,7 @@ def get_chat_management_keyboard(chat_data: ChatSchema) -> str:
 
     keyboard.add_openlink_button(
         label="Подробнее",
-        link="https://vk.com/@black_coin_roulette-nastroiki-besedy"
+        link="https://t.me/white_coin_help"  # Заглушка - заменить на реальную ссылку
     )
 
     return keyboard.get_keyboard()

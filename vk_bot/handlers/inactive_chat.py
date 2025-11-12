@@ -13,8 +13,8 @@ from services.incomes import IncomesService
 from services.notification import NotificationsService
 
 from modules.databases.users import take_coins
-from modules.vkontakte.chats import get_chat_owner_id
-from modules.vkontakte.bot import send_message
+from modules.telegram.chats import get_chat_owner_id
+from modules.telegram.bot import send_message
 
 from vk_bot.template_messages import NOT_ENOUGH_COINS
 from vk_bot.keyboards.other import empty_keyboard
@@ -115,7 +115,7 @@ async def handler_inactive_chat(
 
             await NotificationsService.send_notification(
                 chat=NotifyChats.MAIN,
-                message=f"{user_data.vk_name} активировал беседу {chat_id} со статусом {chat_type.value}"
+                message=f"{user_data.display_name} активировал беседу {chat_id} со статусом {chat_type.value}"
             )
 
         else:

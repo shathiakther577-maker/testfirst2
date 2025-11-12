@@ -53,7 +53,7 @@ async def handler_services_menu(
         update_user_extra_data(user_id, ExtraMyChats(), psql_cursor)
 
     elif message == "статистика":
-        response = "Здесь вы можете посмотреть статистику проекта Black Coin"
+        response = "Здесь вы можете посмотреть статистику проекта White Coin"
         keyboard = get_statistics_menu_keyboard()
         update_user_menu(user_id, UserMenu.STATISTICS, psql_cursor)
 

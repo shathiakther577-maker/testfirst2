@@ -11,7 +11,7 @@ from services.notification import NotificationsService
 from modules.additional import format_number, is_arabic_language
 from modules.databases.users import update_user_menu, get_user_data, \
     update_user_name, take_coins, update_free_nick_change
-from modules.vkontakte.bot import send_message
+from modules.telegram.bot import send_message
 
 from vk_bot.template_messages import BACK_MAIN_MENU, PATTERN_BANNED_SYMBOLS, \
     NOT_ENOUGH_COINS

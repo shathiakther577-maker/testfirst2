@@ -7,7 +7,7 @@ from services.clans import ClanService
 
 from modules.databases.users import get_user_data
 from modules.databases.chats import get_chat_data
-from modules.vkontakte.bot import send_message
+from modules.telegram.bot import send_message
 
 from vk_bot.template_messages import CLAN_GREETING, USER_NOT_FOUND, CLAN_NOT_FOUND, \
     YOU_HAVE_CLAN, USER_HAVE_CLAN, MAX_COUNT_MEMBERS_IN_CLAN, APPLICATION_EXPIRED, \
@@ -65,7 +65,7 @@ async def processing_in_all_menus(
 
             await ClanService.send_clan_owner_notification(
                 clan_data=clan_data,
-                message=f"⚠️ {user_data.vk_name} принял приглашение в клан",
+                message=f"⚠️ {user_data.display_name} принял приглашение в клан",
                 mandatory=True
             )
 
@@ -74,7 +74,7 @@ async def processing_in_all_menus(
 
             await ClanService.send_clan_owner_notification(
                 clan_data=clan_data,
-                message=f"⚠️ {user_data.vk_name} отказался от приглашения в клан",
+                message=f"⚠️ {user_data.display_name} отказался от приглашения в клан",
                 mandatory=True
             )
 

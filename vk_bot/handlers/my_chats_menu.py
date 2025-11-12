@@ -13,7 +13,7 @@ from services.notification import NotificationsService, NotifyChats
 from modules.additional import format_number, convert_number, get_word_case
 from modules.databases.users import update_user_menu, update_user_extra_data, take_coins
 from modules.databases.chats import get_chat_data
-from modules.vkontakte.bot import send_message
+from modules.telegram.bot import send_message
 
 from vk_bot.template_messages import BACK_SERVICES_MENU, COMMAND_NOT_FOUND, NOT_ENOUGH_COINS, \
     REPEAT_CHAT_SUBSCRIPTION
@@ -206,7 +206,7 @@ async def handler_my_chats_menu(
 
                 await NotificationsService.send_notification(
                     chat=NotifyChats.MAIN,
-                    message=f"{owner_data.vk_name} продлил беседу {chat_id} со статусом " \
+                    message=f"{owner_data.display_name} продлил беседу {chat_id} со статусом " \
                         f"{chat_data.type.value} на {prolong_period}д за {format_number(prolong_cost)}"
                 )
                 response = f"Вы успешно увеличили срок подписки в чате {chat_name} на {prolong_period} {days_word}"

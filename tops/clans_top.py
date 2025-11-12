@@ -162,7 +162,7 @@ class ClansTopService(BaseTopService):
 
         keyboard.add_openlink_button(
             label="Подробнее о конкурсе",
-            link="https://vk.com/@black_coin_roulette-top-klanov-na-5-000-000-black-coin"
+            link="https://t.me/white_coin_help"  # Заглушка - заменить на реальную ссылку
         )
         keyboard.add_line()
 

@@ -146,7 +146,7 @@ class RatesService:
         """Возвращает сообщение пользователю, статус принятия ставки, лог о принятии ставки"""
 
         user_data = get_user_data(user_id, psql_cursor)
-        user_name = user_data.vk_name
+        user_name = user_data.display_name
         user_coins = user_data.coins
 
         chat_data = get_chat_data(chat_id, psql_cursor)
@@ -344,7 +344,7 @@ class RatesService:
         total_count_bets = format_number(total_count_bets)
         number_accepted_bets = format_number(number_accepted_bets)
 
-        response = f"{user_data.vk_name}, успешно {accept_ru} {number_accepted_bets} из {total_count_bets} ставок"
+        response = f"{user_data.display_name}, успешно {accept_ru} {number_accepted_bets} из {total_count_bets} ставок"
 
         keyboard = TelegramKeyboard(one_time=False, inline=True)
         keyboard.add_button(
@@ -463,7 +463,7 @@ class RatesService:
         """Возвращает сообщение и клавиатуру о принятых авто играх"""
 
         user_data = get_user_data(user_id, psql_cursor)
-        user_name = user_data.vk_name
+        user_name = user_data.display_name
 
         if not strtobool(redis_cursor.get(RedisKeys.AUTO_GAMES_WORK.value) or "1"):
             return f"{user_name}, сервис временно недоступен"

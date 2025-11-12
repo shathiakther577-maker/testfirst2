@@ -120,7 +120,7 @@ class BackgroundWorkers:
                     await NotificationsService.send_notification(
                         chat=NotifyChats.RESET_USER_ACCOINT,
                         message=f"""
-                            {prefix} {user_data.vk_name} не пользовался ботом более 2-х месяцев\
+                            {prefix} {user_data.display_name} не пользовался ботом более 2-х месяцев\
                             {reset_data.reset_message}
                         """
                     )

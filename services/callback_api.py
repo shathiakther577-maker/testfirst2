@@ -91,7 +91,7 @@ class CallbackService:
                     connector=aiohttp.TCPConnector(ssl=False)
             ) as session:
                 headers = {
-                    "user-agent": "Black Coin Callback",
+                    "user-agent": "White Coin Callback",
                     "Content-Type": "application/json"
                 }
                 data = json.dumps(message, ensure_ascii=False)

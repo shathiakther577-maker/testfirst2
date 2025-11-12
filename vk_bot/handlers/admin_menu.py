@@ -483,10 +483,10 @@ async def handler_admin_menu(
             number = AdminPanel.get_number(split_message[2])
             set_coins(user_data.user_id, number, psql_cursor)
 
-            response = f"Баланс {user_data.vk_name} изменен на {format_number(number)} BC"
+            response = f"Баланс {user_data.display_name} изменен на {format_number(number)} BC"
             await NotificationsService.send_notification(
                 chat=NotifyChats.MAIN,
-                message=f"{admin_data.vk_name} изменил баланс {user_data.vk_name} на {format_number(number)} BC"
+                message=f"{admin_data.display_name} изменил баланс {user_data.display_name} на {format_number(number)} BC"
             )
             await send_message(
                 peer_id=user_data.user_id,
@@ -499,10 +499,10 @@ async def handler_admin_menu(
             number = AdminPanel.get_number(split_message[2])
             give_coins(user_data.user_id, number, psql_cursor)
 
-            response = f"{user_data.vk_name} получил {format_number(number)} BC"
+            response = f"{user_data.display_name} получил {format_number(number)} BC"
             await NotificationsService.send_notification(
                 chat=NotifyChats.MAIN,
-                message=f"{admin_data.vk_name} выдал {user_data.vk_name} {format_number(number)} BC"
+                message=f"{admin_data.display_name} выдал {user_data.display_name} {format_number(number)} BC"
             )
             await send_message(
                 peer_id=user_data.user_id,
@@ -515,10 +515,10 @@ async def handler_admin_menu(
             number = AdminPanel.get_number(split_message[2])
             take_coins(user_data.user_id, number, psql_cursor)
 
-            response = f"У {user_data.vk_name} изъято {format_number(number)} BC"
+            response = f"У {user_data.display_name} изъято {format_number(number)} BC"
             await NotificationsService.send_notification(
                 chat=NotifyChats.MAIN,
-                message=f"{admin_data.vk_name} изъял у {user_data.vk_name} {format_number(number)} BC"
+                message=f"{admin_data.display_name} изъял у {user_data.display_name} {format_number(number)} BC"
             )
             await send_message(
                 peer_id=user_data.user_id,
@@ -535,45 +535,45 @@ async def handler_admin_menu(
                 "user_id": user_data.user_id
             })
 
-            response = f"Все данные о {user_data.vk_name} удалены"
+            response = f"Все данные о {user_data.display_name} удалены"
 
         elif split_message[0] == "user" and len_split_message == 2:
             user_data = await AdminPanel.get_user_data(split_message[1], psql_cursor)
             AdminPanel.update_user_status(user_data.user_id, UserStatus.USER, psql_cursor)
 
-            response = f"{user_data.vk_name} теперь пользователь"
+            response = f"{user_data.display_name} теперь пользователь"
             await NotificationsService.send_notification(
                 chat=NotifyChats.MAIN,
-                message=f"{admin_data.vk_name} снял с {user_data.vk_name} админку"
+                message=f"{admin_data.display_name} снял с {user_data.display_name} админку"
             )
 
         elif split_message[0] == "admin" and len_split_message == 2:
             user_data = await AdminPanel.get_user_data(split_message[1], psql_cursor)
             AdminPanel.update_user_status(user_data.user_id, UserStatus.ADMIN, psql_cursor)
 
-            response = f"{user_data.vk_name} теперь админ"
+            response = f"{user_data.display_name} теперь админ"
             await NotificationsService.send_notification(
                 chat=NotifyChats.MAIN,
-                message=f"{admin_data.vk_name} выдал {user_data.vk_name} админку"
+                message=f"{admin_data.display_name} выдал {user_data.display_name} админку"
             )
 
         elif split_message[0] == "honest" and len_split_message == 2:
             user_data = await AdminPanel.get_user_data(split_message[1], psql_cursor)
             AdminPanel.update_user_status(user_data.user_id, UserStatus.HONEST, psql_cursor)
             user_data = get_user_data(user_data.user_id, psql_cursor)
-            response = f"{user_data.vk_name} выдан статус честного игрока"
+            response = f"{user_data.display_name} выдан статус честного игрока"
 
         elif split_message[0] == "scammer" and len_split_message == 2:
             user_data = await AdminPanel.get_user_data(split_message[1], psql_cursor)
             AdminPanel.update_user_status(user_data.user_id, UserStatus.SCAMMER, psql_cursor)
             user_data = get_user_data(user_data.user_id, psql_cursor)
-            response = f"{user_data.vk_name} выдан статус мошенника"
+            response = f"{user_data.display_name} выдан статус мошенника"
 
         elif split_message[0] in ["uinfo", "user_info"] and len_split_message == 2:
             user_data = await AdminPanel.get_user_data(split_message[1], psql_cursor)
 
             response = f"""
-                👤 Имя: {user_data.vk_name}
+                👤 Имя: {user_data.display_name}
                 📅 Дата регистрации: {await get_registration_date(user_data.user_id)}
                 💰 Баланс: {format_number(user_data.coins)}
                 💰 Куплено BC: {format_number(user_data.coins_purchased)}
@@ -639,13 +639,13 @@ async def handler_admin_menu(
             user_data = await AdminPanel.get_user_data(split_message[1], psql_cursor)
             promocodes = PromoCodeService.get_user_pormocodes(user_data.user_id, psql_cursor)
 
-            response = f"Активные промокоды {user_data.vk_name}\n\n"
+            response = f"Активные промокоды {user_data.display_name}\n\n"
             response += "".join([PromoCodeService.format_promocode_message(x) for x in promocodes])
 
         elif split_message[0] in ["uban", "user_ban"] and len_split_message >= 2:
 
             users_data = await AdminPanel.get_users_data(split_message[1:], psql_cursor)
-            users_name = [x.vk_name for x in users_data]
+            users_name = [x.display_name for x in users_data]
 
             psql_cursor.execute("""
                 UPDATE users
@@ -663,7 +663,7 @@ async def handler_admin_menu(
 
                 await NotificationsService.send_notification(
                     chat=NotifyChats.RESET_USER_ACCOINT,
-                    message=f"{user_data.vk_name} заблокирован {reset_data.reset_message}"
+                    message=f"{user_data.display_name} заблокирован {reset_data.reset_message}"
                 )
 
                 psql_cursor.execute("""
@@ -686,7 +686,7 @@ async def handler_admin_menu(
 
         elif split_message[0] in ["unban", "user_unban"] and len_split_message >= 2:
             users_data = await AdminPanel.get_users_data(split_message[1:], psql_cursor)
-            users_name = [x.vk_name for x in users_data]
+            users_name = [x.display_name for x in users_data]
 
             psql_cursor.execute("""
                 UPDATE users
@@ -721,7 +721,7 @@ async def handler_admin_menu(
 
                 await NotificationsService.send_notification(
                     chat=NotifyChats.RESET_USER_ACCOINT,
-                    message=f"{user_data.vk_name} заблокирован {reset_data.reset_message}"
+                    message=f"{user_data.display_name} заблокирован {reset_data.reset_message}"
                 )
 
                 psql_cursor.execute("""
@@ -740,7 +740,7 @@ async def handler_admin_menu(
                     "user_id": user_id
                 })
 
-            response = f"Заблокировал: {', '.join([x.vk_name for x in users_data])}"
+            response = f"Заблокировал: {', '.join([x.display_name for x in users_data])}"
 
         elif split_message[0] in ["fnban", "friend_unban"] and len_split_message == 2:
 
@@ -757,7 +757,7 @@ async def handler_admin_menu(
                 "user_ids": tuple([x.user_id for x in users_data])
             })
 
-            response = f"Разблокировал: {', '.join([x.vk_name for x in users_data])}"
+            response = f"Разблокировал: {', '.join([x.display_name for x in users_data])}"
 
         elif split_message[0] in ["pban", "promo_ban"] and len_split_message == 2:
             user_data = await AdminPanel.get_user_data(split_message[1], psql_cursor)
@@ -770,7 +770,7 @@ async def handler_admin_menu(
                 "user_id": user_data.user_id
             })
 
-            response = f"{user_data.vk_name} больше не может пользоваться промокодами"
+            response = f"{user_data.display_name} больше не может пользоваться промокодами"
 
         elif split_message[0] in ["pnban", "promo_unban"] and len_split_message == 2:
             user_data = await AdminPanel.get_user_data(split_message[1], psql_cursor)
@@ -783,19 +783,19 @@ async def handler_admin_menu(
                 "user_id": user_data.user_id
             })
 
-            response = f"{user_data.vk_name} может пользваотеля промокодами"
+            response = f"{user_data.display_name} может пользваотеля промокодами"
 
         elif split_message[0] in ["tban", "transfer_ban"] and len_split_message == 2:
 
             user_data = await AdminPanel.get_user_data(split_message[1], psql_cursor)
             TransferCoinsService.update_banned_transfer(user_data.user_id, True, psql_cursor)
-            response = f"{user_data.vk_name} больше не может переводить коины"
+            response = f"{user_data.display_name} больше не может переводить коины"
 
         elif split_message[0] in ["tnban", "transfer_unban"] and len_split_message == 2:
 
             user_data = await AdminPanel.get_user_data(split_message[1], psql_cursor)
             TransferCoinsService.update_banned_transfer(user_data.user_id, False, psql_cursor)
-            response = f"{user_data.vk_name} может переводить коины"
+            response = f"{user_data.display_name} может переводить коины"
 
         elif split_message[0] in ["nkban", "nickname_ban"] and len_split_message == 2:
 
@@ -809,7 +809,7 @@ async def handler_admin_menu(
                 "user_id": user_data.user_id
             })
 
-            response = f"{user_data.vk_name} больше не может менять никнейм"
+            response = f"{user_data.display_name} больше не может менять никнейм"
 
         elif split_message[0] in ["nknban", "nickname_unban"] and len_split_message == 2:
 
@@ -823,7 +823,7 @@ async def handler_admin_menu(
                 "user_id": user_data.user_id
             })
 
-            response = f"{user_data.vk_name} может менять никнейм"
+            response = f"{user_data.display_name} может менять никнейм"
 
         elif split_message[0] in ["twl", "transfer_white_list"] and len_split_message == 3 and split_message[1] in ["add", "del"]:
 
@@ -835,16 +835,16 @@ async def handler_admin_menu(
             if split_message[1] == "add":
                 if user_in_white_list is False:
                     TransferWhiteListService.insert_user(user_id, psql_cursor)
-                    response = f"{user_data.vk_name} добавлен в белый список"
+                    response = f"{user_data.display_name} добавлен в белый список"
                 else:
-                    response = f"{user_data.vk_name} уже есть в белом списке"
+                    response = f"{user_data.display_name} уже есть в белом списке"
 
             elif split_message[1] == "del":
                 if user_in_white_list is True:
                     TransferWhiteListService.delete_user(user_id, psql_cursor)
-                    response = f"{user_data.vk_name} удален из белого списка"
+                    response = f"{user_data.display_name} удален из белого списка"
                 else:
-                    response = f"{user_data.vk_name} нет в белом списке"
+                    response = f"{user_data.display_name} нет в белом списке"
 
             else:
                 raise Exception("from transfer_white_list")
@@ -860,7 +860,7 @@ async def handler_admin_menu(
             update_user_name(user_id, new_user_name, psql_cursor)
             new_user_name = UserSchema.format_vk_name(user_id, new_user_name)
 
-            response = f"Имя {user_data.vk_name} изменено на {new_user_name}"
+            response = f"Имя {user_data.display_name} изменено на {new_user_name}"
             await send_message(
                 peer_id=user_id,
                 message=f"🅰Администратор изменил ваше имя на {new_user_name}"
@@ -883,7 +883,7 @@ async def handler_admin_menu(
                 "user_id": user_data.user_id
             })
 
-            response = f"У {user_data.vk_name} установлено новое описание \"{user_description}\""
+            response = f"У {user_data.display_name} установлено новое описание \"{user_description}\""
 
         elif (
             split_message[0] in ["ufnick", "user_free_nick"] and
@@ -895,7 +895,7 @@ async def handler_admin_menu(
             free_change = strtobool(split_message[2])
 
             update_free_nick_change(user_data.user_id, free_change, psql_cursor)
-            response = f"{user_data.vk_name} {'может' if free_change else 'не может'} бесплатно поменять ник"
+            response = f"{user_data.display_name} {'может' if free_change else 'не может'} бесплатно поменять ник"
 
         elif split_message[0] == "chat" and len_split_message == 4 and split_message[1] == "type":
 
@@ -929,7 +929,7 @@ async def handler_admin_menu(
                 "chat_id": chat_id
             })
 
-            response = f"В чате {chat_id} изменен владелец на {new_owner_data.vk_name}"
+            response = f"В чате {chat_id} изменен владелец на {new_owner_data.display_name}"
 
         elif split_message[0] == "chat" and len_split_message == 4 and split_message[1] == "timer":
 
@@ -997,7 +997,7 @@ async def handler_admin_menu(
                 "user_id": user_data.user_id
             })
 
-            response = f"У {user_data.vk_name} увеличен топ {top_name} на {format_number(incr_amount)}"
+            response = f"У {user_data.display_name} увеличен топ {top_name} на {format_number(incr_amount)}"
 
         elif split_message[0] in ["dtop", "decrtop"] and len_split_message == 4 and split_message[1] in TOPS_NAME:
             user_data = await AdminPanel.get_user_data(split_message[2], psql_cursor)
@@ -1015,7 +1015,7 @@ async def handler_admin_menu(
                 "user_id": user_data.user_id
             })
 
-            response = f"У {user_data.vk_name} уменьшен топ {top_name} на {format_number(dncr_amount)}"
+            response = f"У {user_data.display_name} уменьшен топ {top_name} на {format_number(dncr_amount)}"
 
         elif message == "post":
             response = BonusRepostService.get_active_bonus_response_message(psql_cursor)

@@ -44,7 +44,7 @@ class UserSchema(BaseModel):
     menu: UserMenu = UserMenu.MAIN
     status: UserStatus = UserStatus.USER
 
-    coins: int = 0  # Количество black coin на аккаунте
+    coins: int = 0  # Количество white coin на аккаунте
     rubles: int = 0  # Количество рублей (монетки) на аккаунте
 
     clan_id: int | None = None  # Идентификатор клана в котором находится пользователь

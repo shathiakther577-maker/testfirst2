@@ -16,8 +16,8 @@ from services.bonus_repost import BonusRepostService
 from modules.additional import format_number
 from modules.databases.users import update_user_menu, update_user_extra_data, \
     give_coins
-from modules.vkontakte.bot import send_message, is_user_in_group
-from modules.vkontakte.users import get_friends_amount, get_followers_amount, \
+from modules.telegram.bot import send_message, is_user_in_group
+from modules.telegram.users import get_friends_amount, get_followers_amount, \
     get_registration_date
 
 from vk_bot.template_messages import BACK_MAIN_MENU, DATA_OUTDATED, SOMETHING_WENT_WRONG

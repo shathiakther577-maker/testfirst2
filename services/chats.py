@@ -469,7 +469,7 @@ class ChatsService:
         owner_id = chat_data.owner_id
         owner_data = get_user_data(owner_id, psql_cursor)
 
-        message = f"👑 Владелец беседы:\n{owner_data.vk_name}\n\n"
+        message = f"👑 Владелец беседы:\n{owner_data.display_name}\n\n"
         helpers = cls.get_helpers(chat_data.chat_id, psql_cursor)
 
         if len(helpers) > 0:
@@ -477,6 +477,6 @@ class ChatsService:
 
         for helper in helpers:
             helper_data = get_user_data(helper.user_id, psql_cursor)
-            message += f"{helper_data.vk_name}\n"
+            message += f"{helper_data.display_name}\n"
 
         return message

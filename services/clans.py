@@ -229,7 +229,7 @@ class ClanService:
         stop_enumerate = offset + min(COUNT_CLANS, len(clans))
 
         for number, clan in enumerate(clans, start_enumerate):
-            clan_name = UserSchema.format_vk_name(clan.owner_id, clan.name)
+            clan_name = UserSchema.format_user_name(clan.owner_id, clan.name)
             clan_points = format_number(clan.points)
 
             response += f"\n{number}) [{clan.tag}] {clan_name} - {clan_points} очков"
@@ -288,7 +288,7 @@ class ClanService:
         response = f"""
             🏆 [{clan_data.tag}] {clan_data.name}
 
-            🕶 Глава: {owner_data.vk_name}
+            🕶 Глава: {owner_data.display_name}
             💳 Счет: {format_number(clan_data.points)}
 
             🔒 Тип: {clan_join_type_translation[clan_data.join_type]}
@@ -472,7 +472,7 @@ class ClanService:
             user_id = user_data.user_id
             cls.join_clan(clan_id, user_id, psql_cursor)
 
-            owner_message = f"⚠️ {user_data.vk_name} вступил в клан"
+            owner_message = f"⚠️ {user_data.display_name} вступил в клан"
             await cls.send_clan_owner_notification(clan_data, owner_message)
 
             response = CLAN_GREETING
@@ -519,7 +519,7 @@ class ClanService:
             await cls.send_clan_owner_notification(
                 clan_data=clan_data,
                 message=f"""
-                    👤 {user_data.vk_name} хочет вступить в ваш клан
+                    👤 {user_data.display_name} хочет вступить в ваш клан
                     💰 Выиграно сегодня: {format_number(user_data.day_win)}
                     💰 Выиграно за все время: {format_number(user_data.all_win)}
                 """,
@@ -563,7 +563,7 @@ class ClanService:
             cls.join_clan(clan_id, user_id, psql_cursor)
             await cls.update_invitation_link(clan_id, psql_cursor)
 
-            owner_message = f"⚠️ {user_data.vk_name} вступил в клан"
+            owner_message = f"⚠️ {user_data.display_name} вступил в клан"
             await cls.send_clan_owner_notification(clan_data, owner_message)
 
             response = CLAN_GREETING
@@ -621,7 +621,7 @@ class ClanService:
         keyboard = None
 
         for number, member in enumerate(members, offset+1):
-            member_full_name = UserSchema.format_vk_name(member.user_id, member.full_name)
+            member_full_name = UserSchema.format_user_name(member.user_id, member.full_name)
             response += f"\n{number}. {member_full_name} - выиграл {format_number(member.points)} коинов"
 
         back_page = offset != 0
